@@ -9,14 +9,14 @@ interface HeaderProps {
 
 // 使用解构赋值从 props 中取出 title
 const Header: React.FC<HeaderProps> = ({ title }) => {
-
+  
   const { theme, toggleTheme } = useTheme();
 
   return (
     <header className={styles.header}>
       {/* 使用从父组件传来的 title */}
-      <h1>{title}</h1>
-      <p>分享前端知识和心得</p>
+      <h1 className={styles.title}>{title}</h1>
+      <p className={styles.subtitle}>分享前端知识 · 记录成长点滴</p>
       <button onClick={toggleTheme} className={styles.themeButton}>
         {theme === 'light' ? '🌙 暗黑模式' : '☀️ 明亮模式'}
       </button>

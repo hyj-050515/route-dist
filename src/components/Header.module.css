@@ -1,29 +1,76 @@
 .header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 30px 20px;
-    border-radius: 8px;
-    text-align: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  }
+  padding: 60px 20px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   
+  /* 背景图片（你只需要替换这里的图片名） */
+  background-image: url("/bg.jpg");
+  
+  /* 图片自动铺满、居中、不变形 */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* 文字颜色 + 阴影，保证清晰 */
+  color: white;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  
+  /* 遮罩层：让文字在任何图片上都清晰可见 */
+  position: relative;
+}
+
+/* 半透明黑色遮罩（让文字更显眼，不影响图片） */
+.header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+  z-index: 0;
+}
+
+/* 让文字显示在遮罩上方 */
+.header h1,
+.header p,
+.header button {
+  position: relative;
+  z-index: 1;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 1.2rem;
+  opacity: 0.95;
+  margin-bottom: 16px;
+}
+
+.themeButton {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: all 0.3s ease;
+}
+
+.themeButton:hover {
+  background: rgba(255,255,255,0.35);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
   .header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
-    letter-spacing: -0.5px;
-  }
-  
-  .header p {
-    font-size: 1.2rem;
-    opacity: 0.9;
-  }
-  
-  /* 移动端微调 */
-  @media (max-width: 768px) {
-    .header h1 {
       font-size: 2rem;
-    }
-    .header p {
-      font-size: 1rem;
-    }
   }
+}

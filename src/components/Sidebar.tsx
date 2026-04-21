@@ -53,10 +53,10 @@ const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         <div className={styles.authorInfo}>
           <img
             src={reactSvg}
-            alt="黄宇佳"
+            alt="小肆"
             className={styles.avatar}
           />
-          <p>黄宇佳，数据科学与计算机学院的一名网络工程专业的学生，喜爱打羽毛球。</p>
+          <p>小肆，数据科学与计算机学院的一名网络工程专业的学生。</p>
         </div>
       </section>
       {/* 在某个位置显示当前时间，作为演示 */}
@@ -69,9 +69,9 @@ const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
       <section className={styles.widget}>
         <h3>关注我</h3>
         <ul className={styles.socialLinks}>
-          <li><a href="#" aria-label="GitHub">GitHub</a></li>
-          <li><a href="#" aria-label="Twitter">Twitter</a></li>
-          <li><a href="#" aria-label="LinkedIn">LinkedIn</a></li>
+          <li><a href="#" className={styles.github}>🐱 GitHub</a></li>
+          <li><a href="#" className={styles.twitter}>🐦 Twitter</a></li>
+          <li><a href="#" className={styles.linkedin}>💼 LinkedIn</a></li>
         </ul>
       </section>
 
